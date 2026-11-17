@@ -116,7 +116,8 @@ Vocabulary: `http://example.org/namedquery/`. The manifest has exactly one node 
 
 | Property | Required | Meaning |
 |---|---|---|
-| `:name` | yes | Title of the endpoint set (OpenAPI title) |
+| `:name` | yes | Title of the endpoint set (OpenAPI title, MCP server name) |
+| `:description` | no | Description of the endpoint set (OpenAPI description, MCP server instructions) |
 | `:endpoint` | one or more | The endpoints |
 
 Each endpoint:
@@ -128,6 +129,7 @@ Each endpoint:
 | `:name` | yes | Title (OpenAPI, MCP tool title) |
 | `:description` | yes | Description (OpenAPI, MCP tool description) |
 | `:frame` | no | Relative path of a JSON-LD frame applied to graph results served as JSON-LD, an `xsd:anyURI` starting with `./` |
+| `:mcp` | no | `false` (an `xsd:boolean`) to leave the endpoint out of the MCP server; default `true` |
 | `:parameter` | no, repeatable | A query parameter |
 
 Each parameter:
