@@ -1,4 +1,3 @@
-using ModelContextProtocol.Server;
 using Swashbuckle.AspNetCore.SwaggerUI;
 using TheODI.NamedQuery;
 using TheODI.NamedQuery.Constraints;
@@ -68,7 +67,7 @@ public static class NamedQueryServiceCollectionExtensions
         services.AddTransient<QueryService>();
         services.AddScoped<Mcp>();
         services.AddRouting(options => options.SetParameterPolicy<ManifestEndpointConstraint>(ManifestEndpointConstraint.Name));
-        services.AddOptions<McpServerOptions>().PostConfigure<Resources>(Mcp.Configure);
+        services.ConfigureOptions<ManifestMcpServerOptions>();
         services.AddMcpServer()
             .WithHttpTransport(options => options.Stateless = true)
             .WithListToolsHandler((request, ct) => request.Services!.GetRequiredService<Mcp>().ListTools(request, ct))
