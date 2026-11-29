@@ -29,6 +29,7 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 [
     :name "Example endpoints" ;
+    :description "Parameterisable queries giving you access to example data" ;
     :endpoint [
         :path "triples-by-object" ;
         :sparql "./triples-by-object.sparql"^^xsd:anyURI ;
