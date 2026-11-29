@@ -13,7 +13,7 @@ internal abstract class OpenApiFormatterBase : TextOutputFormatter
         this.format = format;
 
         SupportedMediaTypes.Add(mediaType);
-        SupportedEncodings.Add(Encoding.UTF8);
+        SupportedEncodings.Add(new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
     }
 
     public override Task WriteResponseBodyAsync(OutputFormatterWriteContext context, Encoding _) =>

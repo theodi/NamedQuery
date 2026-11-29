@@ -18,6 +18,8 @@ public sealed class OpenApiTests
 
         response.Should().Be200Ok();
         response.Content.Headers.ContentType!.ToString().Should().Be(mediaType);
+        // Raw bytes, as ReadAsStringAsync would strip a byte order mark
+        (await response.Content.ReadAsByteArrayAsync(TestContext.CancellationToken)).Take(3).Should().NotEqual(new byte[] { 0xEF, 0xBB, 0xBF });
     }
 
     [TestMethod]

@@ -14,7 +14,7 @@ internal class GraphFormatter : TextOutputFormatter
             SupportedMediaTypes.Add(mime);
         }
 
-        SupportedEncodings.Add(Encoding.UTF8);
+        SupportedEncodings.Add(new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
     }
 
     internal static IEnumerable<string> MediaTypes => MimeTypesHelper.Definitions
