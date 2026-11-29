@@ -27,5 +27,7 @@ internal static class Vocabulary
 
     internal static IUriNode Example { get; } = Node("example");
 
+    internal static IUriNode Version { get; } = Node("version");
+
     private static IUriNode Node(string name) => Factory.CreateUriNode(UriFactory.Create($"{Base}{name}"));
 }

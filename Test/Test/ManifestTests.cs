@@ -1,6 +1,8 @@
 using Microsoft.Extensions.DependencyInjection;
 using TheODI.NamedQuery;
 using TheODI.NamedQuery.Model;
+using VDS.RDF;
+using VDS.RDF.Parsing;
 
 namespace Test;
 
@@ -27,6 +29,24 @@ public sealed class ManifestTests
     public void ReadsMcpFlagDefaultingToTrue(string path, bool expected)
     {
         resources.Manifest[path]!.IsMcpTool.Should().Be(expected);
+    }
+
+    [TestMethod]
+    public void ReadsVersion()
+    {
+        resources.Manifest.Node.Version.Should().Be("1.2.3");
+    }
+
+    [TestMethod]
+    public void VersionDefaultsTo010()
+    {
+        var graph = new Graph();
+        graph.LoadFromString("""
+            PREFIX : <http://example.org/namedquery/>
+            [ :name "unversioned" ; :endpoint [ :path "e" ; :sparql "./e.sparql" ] ] .
+            """, new TurtleParser());
+
+        Manifest.Wrap(graph).Node.Version.Should().Be("0.1.0");
     }
 
     [TestMethod]

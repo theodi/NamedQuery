@@ -272,9 +272,23 @@ _:prefixes :declare [
 
 [
     :targetSubjectsOf nq:endpoint ;
+    :path nq:version ;
+    :datatype xsd:string ;
+    :message "Manifest version must be string literal" ;
+] .
+
+[
+    :targetSubjectsOf nq:endpoint ;
     :path nq:description ;
     :maxCount 1 ;
     :message "Manifest must have at most one description" ;
+] .
+
+[
+    :targetSubjectsOf nq:endpoint ;
+    :path nq:version ;
+    :maxCount 1 ;
+    :message "Manifest must have at most one version" ;
 ] .
 
 [

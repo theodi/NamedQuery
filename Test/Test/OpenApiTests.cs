@@ -75,6 +75,14 @@ public sealed class OpenApiTests
     }
 
     [TestMethod]
+    public async Task TakesVersionFromManifest()
+    {
+        var document = await Document();
+
+        document["info"]!["version"]!.GetValue<string>().Should().Be("1.2.3");
+    }
+
+    [TestMethod]
     public async Task DescribesEachEndpoint()
     {
         var document = await Document();

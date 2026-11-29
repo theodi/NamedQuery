@@ -1,6 +1,5 @@
 using ModelContextProtocol.Server;
 using Swashbuckle.AspNetCore.SwaggerUI;
-using System.Reflection;
 using TheODI.NamedQuery;
 using TheODI.NamedQuery.Constraints;
 using TheODI.NamedQuery.Controllers;
@@ -76,7 +75,7 @@ public static class NamedQueryServiceCollectionExtensions
             options.ServerInfo = new()
             {
                 Name = manifest.Name,
-                Version = (Assembly.GetEntryAssembly() ?? Assembly.GetExecutingAssembly()).GetName().Version?.ToString() ?? "1.0.0",
+                Version = manifest.Version,
             };
             options.ServerInstructions = manifest.Description;
         });
