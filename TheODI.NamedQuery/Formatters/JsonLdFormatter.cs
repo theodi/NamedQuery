@@ -18,7 +18,7 @@ internal class JsonLdFormatter : TextOutputFormatter
             SupportedMediaTypes.Add(mime);
         }
 
-        SupportedEncodings.Add(new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+        SupportedEncodings.Add(Encoding.UTF8);
     }
 
     public override async Task WriteResponseBodyAsync(OutputFormatterWriteContext context, Encoding selectedEncoding)
