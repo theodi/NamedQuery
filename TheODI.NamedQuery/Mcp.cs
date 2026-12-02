@@ -19,18 +19,18 @@ internal class Mcp(Resources resources, QueryService queryService)
     private static readonly IRdfWriter graphWriter = new CompressingTurtleWriter();
     private static readonly ISparqlResultsWriter resultsWriter = new SparqlTsvWriter();
 
-    private IEnumerable<Model.Endpoint> ToolEndpoints => resources.Manifest.Node.Endpoint.Where(static endpoint => endpoint.IsMcpTool);
+    private readonly IEnumerable<Model.Endpoint> toolEndpoints = [.. resources.Manifest.Node.Endpoint.Where(static endpoint => endpoint.IsMcpTool)];
 
     internal ValueTask<ListToolsResult> ListTools(RequestContext<ListToolsRequestParams> _, CancellationToken __) =>
         ValueTask.FromResult(new ListToolsResult
         {
-            Tools = [.. ToolEndpoints.Select(Tool)],
+            Tools = [.. toolEndpoints.Select(Tool)],
         });
 
     internal async ValueTask<CallToolResult> CallTool(RequestContext<CallToolRequestParams> request, CancellationToken ct)
     {
         var name = request.Params!.Name;
-        var endpoint = ToolEndpoints.SingleOrDefault(endpoint => endpoint.ToolName == name)
+        var endpoint = toolEndpoints.SingleOrDefault(endpoint => endpoint.ToolName == name)
             ?? throw new McpProtocolException($"Unknown tool: {name}", McpErrorCode.InvalidParams);
 
         var arguments = (request.Params.Arguments ?? new Dictionary<string, JsonElement>()).ToDictionary(
