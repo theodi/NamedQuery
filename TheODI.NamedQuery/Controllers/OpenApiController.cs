@@ -2,14 +2,12 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.OpenApi;
 using System.Net.Mime;
 using System.Text.Json.Nodes;
-using TheODI.NamedQuery.Filters;
 using TheODI.NamedQuery.Formatters;
 using VDS.RDF;
 using VDS.RDF.Query;
 
 namespace TheODI.NamedQuery.Controllers;
 
-[AllowSynchronousIO]
 internal class OpenApiController(Resources resources)
 {
     internal const string Route = "/openapi.json";

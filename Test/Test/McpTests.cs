@@ -30,7 +30,7 @@ public sealed class McpTests
 
         var tools = await client.ListToolsAsync(cancellationToken: TestContext.CancellationToken);
 
-        tools.Select(tool => tool.Name).Should().BeEquivalentTo("endpoint1", "endpoint2", "endpoint3_something", "endpoint4", "endpoint5", "endpoint6");
+        tools.Select(tool => tool.Name).Should().BeEquivalentTo("endpoint2", "endpoint3_something", "endpoint4", "endpoint5", "endpoint6");
     }
 
     [TestMethod]
@@ -89,22 +89,27 @@ public sealed class McpTests
     }
 
     [TestMethod]
-    public async Task MissingArgumentIsToolError()
+    [DataRow(false)]
+    [DataRow(true)]
+    public async Task MissingArgumentIsToolError(bool sendNull)
     {
         await using var client = await Client(app);
 
-        var result = await client.CallToolAsync("endpoint6", cancellationToken: TestContext.CancellationToken);
+        var arguments = sendNull ? new Dictionary<string, object?> { ["value"] = null } : null;
+        var result = await client.CallToolAsync("endpoint6", arguments, cancellationToken: TestContext.CancellationToken);
 
         result.IsError.Should().BeTrue();
         result.Content.OfType<TextContentBlock>().Single().Text.Should().Be("Missing required arguments: value");
     }
 
     [TestMethod]
-    public async Task UnknownToolIsProtocolError()
+    [DataRow("unknown")]
+    [DataRow("endpoint1")]
+    public async Task UnknownToolIsProtocolError(string name)
     {
         await using var client = await Client(app);
 
-        var call = () => client.CallToolAsync("unknown", cancellationToken: TestContext.CancellationToken).AsTask();
+        var call = () => client.CallToolAsync(name, cancellationToken: TestContext.CancellationToken).AsTask();
 
         (await call.Should().ThrowAsync<McpProtocolException>()).Which.ErrorCode.Should().Be(McpErrorCode.InvalidParams);
     }
