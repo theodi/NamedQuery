@@ -29,6 +29,7 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 [
     :name "Example endpoints" ;
+    :description "Parameterisable queries giving you access to example data" ;
     :endpoint [
         :path "triples-by-object" ;
         :sparql "./triples-by-object.sparql"^^xsd:anyURI ;
@@ -117,7 +118,8 @@ Vocabulary: `http://example.org/namedquery/`. The manifest has exactly one node 
 
 | Property | Required | Meaning |
 |---|---|---|
-| `:name` | yes | Title of the endpoint set (home page, OpenAPI title) |
+| `:name` | yes | Title of the endpoint set (home page, OpenAPI title, MCP server name) |
+| `:description` | no | Description of the endpoint set (home page, OpenAPI description, MCP server instructions) |
 | `:endpoint` | one or more | The endpoints |
 
 Each endpoint:
