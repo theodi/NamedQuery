@@ -14,7 +14,7 @@ internal class GraphFormatter : TextOutputFormatter
             SupportedMediaTypes.Add(mime);
         }
 
-        SupportedEncodings.Add(new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+        SupportedEncodings.Add(Encoding.UTF8);
     }
 
     internal static IEnumerable<string> MediaTypes => MimeTypesHelper.Definitions
@@ -24,7 +24,7 @@ internal class GraphFormatter : TextOutputFormatter
 
     public override Task WriteResponseBodyAsync(OutputFormatterWriteContext context, Encoding selectedEncoding)
     {
-        using var streamWriter = new StreamWriter(context.HttpContext.Response.Body, selectedEncoding);
+        using var streamWriter = context.WriterFactory(context.HttpContext.Response.Body, selectedEncoding);
 
         var graph = ((Response)context.Object!).Graph;
 

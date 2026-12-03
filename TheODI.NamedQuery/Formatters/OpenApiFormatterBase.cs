@@ -6,22 +6,25 @@ namespace TheODI.NamedQuery.Formatters;
 
 internal abstract class OpenApiFormatterBase : TextOutputFormatter
 {
-    private readonly string format;
-
-    protected OpenApiFormatterBase(string mediaType, string format)
+    protected OpenApiFormatterBase()
     {
-        this.format = format;
-
-        SupportedMediaTypes.Add(mediaType);
-        SupportedEncodings.Add(new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+        SupportedMediaTypes.Add(SupportedMediaType);
+        SupportedEncodings.Add(Encoding.UTF8);
     }
 
-    public override Task WriteResponseBodyAsync(OutputFormatterWriteContext context, Encoding _) =>
-        ((OpenApiDocument)context.Object!).SerializeAsync(
-            context.HttpContext.Response.Body,
+    protected abstract string SupportedMediaType { get; }
+
+    public override async Task WriteResponseBodyAsync(OutputFormatterWriteContext context, Encoding selectedEncoding)
+    {
+        await using var textWriter = context.WriterFactory(context.HttpContext.Response.Body, selectedEncoding);
+
+        await ((OpenApiDocument)context.Object!).SerializeAsync(
+            CreateWriter(textWriter),
             OpenApiSpecVersion.OpenApi3_2,
-            format,
             context.HttpContext.RequestAborted);
+    }
+
+    protected abstract IOpenApiWriter CreateWriter(TextWriter writer);
 
     protected override bool CanWriteType(Type? type) => typeof(OpenApiDocument).IsAssignableFrom(type);
 }

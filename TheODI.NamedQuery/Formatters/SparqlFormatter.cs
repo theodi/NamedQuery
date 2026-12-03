@@ -14,7 +14,7 @@ internal class SparqlFormatter : TextOutputFormatter
             SupportedMediaTypes.Add(mime);
         }
 
-        SupportedEncodings.Add(new UTF8Encoding(encoderShouldEmitUTF8Identifier: false));
+        SupportedEncodings.Add(Encoding.UTF8);
     }
 
     internal static IEnumerable<string> MediaTypes => MimeTypesHelper.Definitions
@@ -31,7 +31,7 @@ internal class SparqlFormatter : TextOutputFormatter
             .First();
 
         var results = (SparqlResultSet)context.Object!;
-        using var streamWriter = new StreamWriter(context.HttpContext.Response.Body, selectedEncoding);
+        using var streamWriter = context.WriterFactory(context.HttpContext.Response.Body, selectedEncoding);
         writer.Save(results, streamWriter);
         return Task.CompletedTask;
     }

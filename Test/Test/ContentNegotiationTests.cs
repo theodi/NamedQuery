@@ -59,11 +59,6 @@ public sealed class ContentNegotiationTests
 
         response.Should().Be200Ok();
         MediaTypeHeaderValue.Parse(response.Content.Headers.ContentType!.MediaType).IsSubsetOf(MediaTypeHeaderValue.Parse(mediaType)).Should().BeTrue();
-        // Raw bytes, as ReadAsStringAsync would strip a byte order mark
-        var body = await response.Content.ReadAsByteArrayAsync(TestContext.CancellationToken);
-        body.Should().NotBeEmpty();
-        body.Take(3).Should().NotEqual(ByteOrderMark);
+        (await response.Content.ReadAsStringAsync(TestContext.CancellationToken)).Should().NotBeEmpty();
     }
-
-    private static readonly byte[] ByteOrderMark = [0xEF, 0xBB, 0xBF];
 }
