@@ -19,21 +19,26 @@ internal class Mcp(Resources resources, QueryService queryService)
     private static readonly IRdfWriter graphWriter = new CompressingTurtleWriter();
     private static readonly ISparqlResultsWriter resultsWriter = new SparqlTsvWriter();
 
+    private readonly IEnumerable<Model.Endpoint> toolEndpoints = [.. resources.Manifest.Node.Endpoint.Where(static endpoint => endpoint.IsMcpTool)];
+
     internal ValueTask<ListToolsResult> ListTools(RequestContext<ListToolsRequestParams> _, CancellationToken __) =>
         ValueTask.FromResult(new ListToolsResult
         {
-            Tools = [.. resources.Manifest.Node.Endpoint.Select(Tool)],
+            Tools = [.. toolEndpoints.Select(Tool)],
         });
 
     internal async ValueTask<CallToolResult> CallTool(RequestContext<CallToolRequestParams> request, CancellationToken ct)
     {
         var name = request.Params!.Name;
-        var endpoint = resources.Manifest.Node.Endpoint.SingleOrDefault(endpoint => endpoint.ToolName == name)
+        var endpoint = toolEndpoints.SingleOrDefault(endpoint => endpoint.ToolName == name)
             ?? throw new McpProtocolException($"Unknown tool: {name}", McpErrorCode.InvalidParams);
 
-        var arguments = (request.Params.Arguments ?? new Dictionary<string, JsonElement>()).ToDictionary(
-            static argument => argument.Key,
-            static argument => argument.Value.ValueKind == JsonValueKind.String ? argument.Value.GetString()! : argument.Value.GetRawText());
+        // A null argument counts as missing rather than as the text "null".
+        var arguments = (request.Params.Arguments ?? new Dictionary<string, JsonElement>())
+            .Where(static argument => argument.Value.ValueKind is not JsonValueKind.Null)
+            .ToDictionary(
+                static argument => argument.Key,
+                static argument => argument.Value.ValueKind == JsonValueKind.String ? argument.Value.GetString()! : argument.Value.GetRawText());
 
         var missing = endpoint.Parameters.Select(static parameter => parameter.Name).Where(name => !arguments.ContainsKey(name)).ToList();
         if (missing.Count != 0)
