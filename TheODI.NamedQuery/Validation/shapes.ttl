@@ -279,16 +279,16 @@ _:prefixes :declare [
 
 [
     :targetSubjectsOf nq:endpoint ;
-    :path nq:description ;
+    :path nq:version ;
     :maxCount 1 ;
-    :message "Manifest must have at most one description" ;
+    :message "Manifest must have at most one version" ;
 ] .
 
 [
     :targetSubjectsOf nq:endpoint ;
-    :path nq:version ;
+    :path nq:description ;
     :maxCount 1 ;
-    :message "Manifest must have at most one version" ;
+    :message "Manifest must have at most one description" ;
 ] .
 
 [

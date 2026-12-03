@@ -34,11 +34,11 @@ public sealed class ManifestTests
     [TestMethod]
     public void ReadsVersion()
     {
-        resources.Manifest.Node.Version.Should().Be("1.2.3");
+        resources.Manifest.Node.ApiVersion.Should().Be("1.2.3");
     }
 
     [TestMethod]
-    public void VersionDefaultsTo010()
+    public void VersionDefaultsTo000()
     {
         var graph = new Graph();
         graph.LoadFromString("""
@@ -46,7 +46,7 @@ public sealed class ManifestTests
             [ :name "unversioned" ; :endpoint [ :path "e" ; :sparql "./e.sparql" ] ] .
             """, new TurtleParser());
 
-        Manifest.Wrap(graph).Node.Version.Should().Be("0.1.0");
+        Manifest.Wrap(graph).Node.ApiVersion.Should().Be("0.0.0");
     }
 
     [TestMethod]

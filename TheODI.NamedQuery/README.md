@@ -120,7 +120,7 @@ Vocabulary: `http://example.org/namedquery/`. The manifest has exactly one node 
 |---|---|---|
 | `:name` | yes | Title of the endpoint set (home page, OpenAPI title, MCP server name) |
 | `:description` | no | Description of the endpoint set (home page, OpenAPI description, MCP server instructions) |
-| `:version` | no | Version of the endpoint set (OpenAPI version, MCP server version); defaults to `0.1.0` |
+| `:version` | no | Version of the endpoint set (OpenAPI version, MCP server version); defaults to `0.0.0` |
 | `:endpoint` | one or more | The endpoints |
 
 Each endpoint:

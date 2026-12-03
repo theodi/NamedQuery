@@ -40,7 +40,7 @@ internal class OpenApiController(Resources resources)
         {
             Title = resources.Manifest.Node.Name,
             Description = resources.Manifest.Node.Description,
-            Version = resources.Manifest.Node.Version,
+            Version = resources.Manifest.Node.ApiVersion,
         },
         Paths = Paths(),
         Components = new()

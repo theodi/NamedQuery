@@ -5,15 +5,13 @@ namespace TheODI.NamedQuery.Model;
 
 internal partial class ManifestNode : GraphWrapperNode
 {
-    private const string DefaultVersion = "0.1.0";
-
     protected ManifestNode(INode node, IGraph graph) : base(node, graph) { }
 
     public string Name => this.Singular(Vocabulary.Name, ValueMappings.As<string>, throwWhenMissing: true)!;
 
     public string? Description => this.Singular(Vocabulary.Description, ValueMappings.As<string>);
 
-    public string Version => this.Singular(Vocabulary.Version, ValueMappings.As<string>) ?? DefaultVersion;
+    public string? Version => this.Singular(Vocabulary.Version, ValueMappings.As<string>);
 
     public ISet<Endpoint> Endpoint => this.Objects(Vocabulary.Endpoint, Model.Endpoint.Wrap, Model.Endpoint.Wrap);
 
