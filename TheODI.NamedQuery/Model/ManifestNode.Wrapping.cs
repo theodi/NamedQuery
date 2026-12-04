@@ -11,6 +11,8 @@ internal partial class ManifestNode : GraphWrapperNode
 
     public string? Description => this.Singular(Vocabulary.Description, ValueMappings.As<string>);
 
+    public string? Version => this.Singular(Vocabulary.Version, ValueMappings.As<string>);
+
     public ISet<Endpoint> Endpoint => this.Objects(Vocabulary.Endpoint, Model.Endpoint.Wrap, Model.Endpoint.Wrap);
 
     public static ManifestNode Wrap(GraphWrapperNode node) => new(node, node.Graph);
