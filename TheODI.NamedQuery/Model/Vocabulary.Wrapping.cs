@@ -21,6 +21,8 @@ internal static class Vocabulary
 
     internal static IUriNode Name { get; } = Node("name");
 
+    internal static IUriNode Title { get; } = Node("title");
+
     internal static IUriNode Datatype { get; } = Node("datatype");
 
     internal static IUriNode Description { get; } = Node("description");

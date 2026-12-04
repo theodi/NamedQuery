@@ -2,7 +2,7 @@ PREFIX : <http://example.org/namedquery/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 [
-    :name "test endpoints" ;
+    :title "Test endpoints" ;
     :description "Endpoints for testing." ;
     :version "1.2.3" ;
     :endpoint

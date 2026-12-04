@@ -18,7 +18,7 @@ public sealed class McpTests
     {
         await using var client = await Client(app);
 
-        client.ServerInfo!.Name.Should().Be("test endpoints");
+        client.ServerInfo!.Name.Should().Be("Test endpoints");
         client.ServerInfo.Version.Should().Be("1.2.3");
         client.ServerInstructions.Should().Be("Endpoints for testing.");
     }
