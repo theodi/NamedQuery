@@ -3,6 +3,7 @@ PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 [
     :title "Test endpoints" ;
+    :name "custom_Name" ;
     :description "Endpoints for testing." ;
     :version "1.2.3" ;
     :endpoint

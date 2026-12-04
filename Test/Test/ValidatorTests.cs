@@ -228,6 +228,24 @@ public sealed class ValidatorTests
     }
 
     [TestMethod]
+    public void ManifestNameHasNoDiagnostics()
+    {
+        using var directory = new TempDefinitions(
+            Manifest("named").Replace(""":title "named" ;""", """:title "named" ; :name "custom_Name" ;"""),
+            "SELECT * WHERE { ?s ?p ?o }");
+
+        Validate(directory.Provider).Should().BeEmpty();
+    }
+
+    [TestMethod]
+    public void NonStringManifestNameIsReported()
+    {
+        ShouldReportShapeViolation(
+            Manifest("named").Replace(""":title "named" ;""", """:title "named" ; :name 1 ;"""),
+            "Manifest name must be string literal");
+    }
+
+    [TestMethod]
     public void LiteralFrameIsReported()
     {
         ShouldReportShapeViolation(

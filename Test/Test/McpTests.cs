@@ -21,7 +21,7 @@ public sealed class McpTests
     {
         await using var client = await Client(app);
 
-        client.ServerInfo!.Name.Should().Be("test-endpoints");
+        client.ServerInfo!.Name.Should().Be("custom_Name");
         client.ServerInfo.Title.Should().Be("Test endpoints");
         client.ServerInfo.Version.Should().Be("1.2.3");
         client.ServerInstructions.Should().Be("Endpoints for testing.");
@@ -37,15 +37,15 @@ public sealed class McpTests
     }
 
     [TestMethod]
-    public void ServerNameIsManifestNameIfSet()
+    public void ServerNameDefaultsToKebabCasedTitle()
     {
         var graph = new Graph();
         graph.LoadFromString("""
             PREFIX : <http://example.org/namedquery/>
-            [ :title "Test endpoints" ; :name "custom_Name" ; :endpoint [ :path "e" ; :sparql "./e.sparql" ] ] .
+            [ :title "Test endpoints" ; :endpoint [ :path "e" ; :sparql "./e.sparql" ] ] .
             """, new TurtleParser());
 
-        Manifest.Wrap(graph).Node.McpServerName.Should().Be("custom_Name");
+        Manifest.Wrap(graph).Node.McpServerName.Should().Be("test-endpoints");
     }
 
     [TestMethod]
