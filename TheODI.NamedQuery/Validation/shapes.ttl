@@ -244,16 +244,30 @@ _:prefixes :declare [
 
 [
     :targetSubjectsOf nq:endpoint ;
-    :path nq:name ;
+    :path nq:title ;
     :datatype xsd:string ;
-    :message "Manifest name must be string literal" ;
+    :message "Manifest title must be string literal" ;
+] .
+
+[
+    :targetSubjectsOf nq:endpoint ;
+    :path nq:title ;
+    :minCount 1 ;
+    :message "Manifest must have at least one title" ;
+] .
+
+[
+    :targetSubjectsOf nq:endpoint ;
+    :path nq:title ;
+    :maxCount 1 ;
+    :message "Manifest must have at most one title" ;
 ] .
 
 [
     :targetSubjectsOf nq:endpoint ;
     :path nq:name ;
-    :minCount 1 ;
-    :message "Manifest must have at least one name" ;
+    :datatype xsd:string ;
+    :message "Manifest name must be string literal" ;
 ] .
 
 [

@@ -28,7 +28,7 @@ PREFIX : <http://example.org/namedquery/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 [
-    :name "Example endpoints" ;
+    :title "Example endpoints" ;
     :description "Parameterisable queries giving you access to example data" ;
     :endpoint [
         :path "triples-by-object" ;
@@ -118,7 +118,8 @@ Vocabulary: `http://example.org/namedquery/`. The manifest has exactly one node 
 
 | Property | Required | Meaning |
 |---|---|---|
-| `:name` | yes | Title of the endpoint set (home page, OpenAPI title, MCP server name) |
+| `:title` | yes | Title of the endpoint set (home page, OpenAPI title, MCP server title) |
+| `:name` | no | MCP server name; defaults to the title, lowercased and kebab-cased |
 | `:description` | no | Description of the endpoint set (home page, OpenAPI description, MCP server instructions) |
 | `:version` | no | Version of the endpoint set (OpenAPI version, MCP server version); defaults to `0.0.0` |
 | `:endpoint` | one or more | The endpoints |

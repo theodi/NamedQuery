@@ -7,7 +7,9 @@ internal partial class ManifestNode : GraphWrapperNode
 {
     protected ManifestNode(INode node, IGraph graph) : base(node, graph) { }
 
-    public string Name => this.Singular(Vocabulary.Name, ValueMappings.As<string>, throwWhenMissing: true)!;
+    public string Title => this.Singular(Vocabulary.Title, ValueMappings.As<string>, throwWhenMissing: true)!;
+
+    public string? Name => this.Singular(Vocabulary.Name, ValueMappings.As<string>);
 
     public string? Description => this.Singular(Vocabulary.Description, ValueMappings.As<string>);
 

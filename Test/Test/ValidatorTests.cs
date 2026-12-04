@@ -42,7 +42,7 @@ public sealed class ValidatorTests
         using var directory = new TempDefinitions("""
             PREFIX : <http://example.org/namedquery/>
 
-            [ :name "shapes" ; :endpoint [ :path "a" ] ] .
+            [ :title "shapes" ; :endpoint [ :path "a" ] ] .
             """);
 
         Validate(directory.Provider).Should().Contain(diagnostic => diagnostic.Code == DiagnosticCodes.ShapeViolation);
@@ -140,7 +140,7 @@ public sealed class ValidatorTests
             PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
             [
-                :name "tool name" ;
+                :title "tool name" ;
                 :endpoint
                     [ :path "tool/name" ; :sparql "./q.sparql"^^xsd:anyURI ; :name "a" ; :description "a" ; :mcp false ],
                     [ :path "tool_name" ; :sparql "./q.sparql"^^xsd:anyURI ; :name "b" ; :description "b" ] ;
@@ -157,7 +157,7 @@ public sealed class ValidatorTests
             PREFIX : <http://example.org/namedquery/>
             PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
-            [ :name "m" ; :endpoint [ :path "m" ; :sparql "./q.sparql"^^xsd:anyURI ; :name "m" ; :description "m" ; :mcp "no" ] ] .
+            [ :title "m" ; :endpoint [ :path "m" ; :sparql "./q.sparql"^^xsd:anyURI ; :name "m" ; :description "m" ; :mcp "no" ] ] .
             """, "ASK {}");
 
         Validate(directory.Provider).Should().ContainSingle().Which.Should().Match<Diagnostic>(diagnostic =>
@@ -212,6 +212,40 @@ public sealed class ValidatorTests
     }
 
     [TestMethod]
+    public void MissingManifestTitleIsReported()
+    {
+        ShouldReportShapeViolation(
+            Manifest("untitled").Replace(""":title "untitled" ;""", """:name "untitled" ;"""),
+            "Manifest must have at least one title");
+    }
+
+    [TestMethod]
+    public void RepeatedManifestNameIsReported()
+    {
+        ShouldReportShapeViolation(
+            Manifest("named").Replace(""":title "named" ;""", """:title "named" ; :name "a", "b" ;"""),
+            "Manifest must have at most one name");
+    }
+
+    [TestMethod]
+    public void ManifestNameHasNoDiagnostics()
+    {
+        using var directory = new TempDefinitions(
+            Manifest("named").Replace(""":title "named" ;""", """:title "named" ; :name "custom_Name" ;"""),
+            "SELECT * WHERE { ?s ?p ?o }");
+
+        Validate(directory.Provider).Should().BeEmpty();
+    }
+
+    [TestMethod]
+    public void NonStringManifestNameIsReported()
+    {
+        ShouldReportShapeViolation(
+            Manifest("named").Replace(""":title "named" ;""", """:title "named" ; :name 1 ;"""),
+            "Manifest name must be string literal");
+    }
+
+    [TestMethod]
     public void LiteralFrameIsReported()
     {
         ShouldReportShapeViolation(
@@ -258,7 +292,7 @@ public sealed class ValidatorTests
         PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
         [
-            :name "{{name}}" ;
+            :title "{{name}}" ;
             :endpoint [
                 :path "{{path ?? name}}" ;
                 :sparql "./q.sparql"^^xsd:anyURI ;
