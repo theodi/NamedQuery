@@ -118,7 +118,8 @@ Vocabulary: `http://example.org/namedquery/`. The manifest has exactly one node 
 
 | Property | Required | Meaning |
 |---|---|---|
-| `:title` | yes | Title of the endpoint set (home page, OpenAPI title, MCP server name) |
+| `:title` | yes | Title of the endpoint set (home page, OpenAPI title, MCP server title) |
+| `:name` | no | MCP server name; defaults to the title, lowercased and kebab-cased |
 | `:description` | no | Description of the endpoint set (home page, OpenAPI description, MCP server instructions) |
 | `:version` | no | Version of the endpoint set (OpenAPI version, MCP server version); defaults to `0.0.0` |
 | `:endpoint` | one or more | The endpoints |

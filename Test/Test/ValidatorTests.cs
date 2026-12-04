@@ -220,6 +220,14 @@ public sealed class ValidatorTests
     }
 
     [TestMethod]
+    public void RepeatedManifestNameIsReported()
+    {
+        ShouldReportShapeViolation(
+            Manifest("named").Replace(""":title "named" ;""", """:title "named" ; :name "a", "b" ;"""),
+            "Manifest must have at most one name");
+    }
+
+    [TestMethod]
     public void LiteralFrameIsReported()
     {
         ShouldReportShapeViolation(

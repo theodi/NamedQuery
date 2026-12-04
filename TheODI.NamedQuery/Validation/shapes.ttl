@@ -265,6 +265,20 @@ _:prefixes :declare [
 
 [
     :targetSubjectsOf nq:endpoint ;
+    :path nq:name ;
+    :datatype xsd:string ;
+    :message "Manifest name must be string literal" ;
+] .
+
+[
+    :targetSubjectsOf nq:endpoint ;
+    :path nq:name ;
+    :maxCount 1 ;
+    :message "Manifest must have at most one name" ;
+] .
+
+[
+    :targetSubjectsOf nq:endpoint ;
     :path nq:description ;
     :datatype xsd:string ;
     :message "Manifest description must be string literal" ;
