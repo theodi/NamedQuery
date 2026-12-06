@@ -18,9 +18,9 @@ public sealed class ManifestTests
     }
 
     [TestMethod]
-    public void ReadsName()
+    public void ReadsTitle()
     {
-        resources.Manifest.Node.Name.Should().Be("test endpoints");
+        resources.Manifest.Node.Title.Should().Be("Test endpoints");
     }
 
     [TestMethod]
@@ -43,7 +43,7 @@ public sealed class ManifestTests
         var graph = new Graph();
         graph.LoadFromString("""
             PREFIX : <http://example.org/namedquery/>
-            [ :name "unversioned" ; :endpoint [ :path "e" ; :sparql "./e.sparql" ] ] .
+            [ :title "unversioned" ; :endpoint [ :path "e" ; :sparql "./e.sparql" ] ] .
             """, new TurtleParser());
 
         Manifest.Wrap(graph).Node.ApiVersion.Should().Be("0.0.0");

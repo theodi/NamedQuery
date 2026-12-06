@@ -7,7 +7,7 @@ internal sealed class Consumer
         PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
         [
-            :name "Package test" ;
+            :title "Package test" ;
             :endpoint [
                 :path "things" ;
                 :name "Things" ;

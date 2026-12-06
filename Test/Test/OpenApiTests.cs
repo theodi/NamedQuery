@@ -63,7 +63,7 @@ public sealed class OpenApiTests
     {
         var document = await Document();
 
-        document["info"]!["title"]!.GetValue<string>().Should().Be("test endpoints");
+        document["info"]!["title"]!.GetValue<string>().Should().Be("Test endpoints");
     }
 
     [TestMethod]

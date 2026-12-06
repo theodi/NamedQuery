@@ -2,7 +2,7 @@ PREFIX : <http://example.org/namedquery/>
 PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
 
 [
-    :name "Named Query local development endpoints" ;
+    :title "Named Query local development endpoints" ;
     :endpoint
         [
             :path "endpoint1" ;
