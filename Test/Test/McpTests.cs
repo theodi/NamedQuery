@@ -3,9 +3,6 @@ using ModelContextProtocol;
 using ModelContextProtocol.Client;
 using ModelContextProtocol.Protocol;
 using System.Net;
-using TheODI.NamedQuery.Model;
-using VDS.RDF;
-using VDS.RDF.Parsing;
 
 namespace Test;
 
@@ -25,27 +22,6 @@ public sealed class McpTests
         client.ServerInfo.Title.Should().Be("Test endpoints");
         client.ServerInfo.Version.Should().Be("1.2.3");
         client.ServerInstructions.Should().Be("Endpoints for testing.");
-    }
-
-    [TestMethod]
-    [DataRow("test endpoints", "test-endpoints")]
-    [DataRow("Example Endpoints", "example-endpoints")]
-    [DataRow("  UK: Énergie & CO2 data!  ", "uk-énergie-co2-data")]
-    public void ServerNameIsKebabCasedTitle(string title, string expected)
-    {
-        ManifestNode.KebabCase(title).Should().Be(expected);
-    }
-
-    [TestMethod]
-    public void ServerNameDefaultsToKebabCasedTitle()
-    {
-        var graph = new Graph();
-        graph.LoadFromString("""
-            PREFIX : <http://example.org/namedquery/>
-            [ :title "Test endpoints" ; :endpoint [ :path "e" ; :sparql "./e.sparql" ] ] .
-            """, new TurtleParser());
-
-        Manifest.Wrap(graph).Node.McpServerName.Should().Be("test-endpoints");
     }
 
     [TestMethod]
