@@ -74,7 +74,7 @@ public static class NamedQueryServiceCollectionExtensions
 
             options.ServerInfo = new()
             {
-                Name = manifest.McpServerName,
+                Name = manifest.Name,
                 Title = manifest.Title,
                 Version = manifest.ApiVersion,
             };
