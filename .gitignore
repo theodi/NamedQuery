@@ -6,3 +6,4 @@ docs/_site/
 docs/api/*.yml
 docs/api/.manifest
 *.local*
+.agents/
